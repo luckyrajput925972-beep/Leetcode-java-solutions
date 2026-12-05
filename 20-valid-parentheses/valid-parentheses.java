@@ -1,27 +1,22 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack<Character>stack=new Stack<>();
-                boolean f=true;
-                for(char c1:s.toCharArray()){
-                    if("[{(".indexOf(c1)>=0){
-                        stack.push(c1);
-                    }else{
-                        if(stack.isEmpty())return false;
-                        char c2=stack.pop();
-                        if(c2=='('&& c1!=')'){
-                            f=false;
-                            break;
-                        }if(c2=='['&& c1!=']'){
-                            f=false;
-                            break;
-                    }if(c2=='{'&& c1!='}'){
-                            f=false;
-                            break;
-                }
-                    }
+       Stack<Character> st=new Stack<>();
+       boolean f=true;
+       for(char c:s.toCharArray()){
+        if(c=='{'||c=='['||c=='('){
+            st.push(c);
+        }else{
+            if(st.isEmpty())return false;
+    
+        char top=st.pop();
+        if(c==')'&&top!='(')return false;
+         if(c=='}'&&top!='{')return false;
+          if(c==']'&&top!='[')return false;
+        
 
-    }
-    if(!stack.isEmpty()) return false;
-        return f;
+            }
+        }
+       
+       return st.isEmpty();
     }
 }
