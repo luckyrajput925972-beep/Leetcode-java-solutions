@@ -1,29 +1,33 @@
 class Solution {
     public boolean backspaceCompare(String s, String t) {
-        Stack<Character> s1=new Stack<>();
-        for(char c:s.toCharArray()){
-            if(c!='#'){
-                s1.push(c);
-            }else{
-                if(!s1.empty()){
-                    s1.pop();
-                }
-            }
-        }
-       
-        Stack<Character> s2=new Stack<>();
-        for(char c:t.toCharArray()){
-            if(c!='#'){
-                s2.push(c);
-            }else{
-                if(!s2.empty()){
-                    s2.pop();
-                }
-            }
-        }
-       
-      
-       return s1.equals(s2);
+       Stack<Character> st=new Stack<>();
+        Stack<Character> st1=new Stack<>();
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+        
+            if(ch=='#'){
+                if(!st.empty()){
+                    st.pop();
 
+            }
+        } else{   st.push(ch);
+        }
+        }
+       for(int i=0;i<t.length();i++){
+            char ch=t.charAt(i);
+          
+            if(ch=='#'){
+                if(!st1.isEmpty()){
+
+                
+                st1.pop();
+                }
+            }else{
+              st1.push(ch);
+        }
+        }
+        if(st.equals(st1))return true;
+       
+return false;
     }
 }
